@@ -1,0 +1,9 @@
+$kind: http-request
+name: localhost:8080/transacoes
+description: ""
+url: localhost:8080/transacoes
+method: GET
+body:
+  type: json
+  content: ""
+order: 1000

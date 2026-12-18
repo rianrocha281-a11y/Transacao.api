@@ -1,17 +1,27 @@
 package com.Rianrocha.Transacoes.api.controller;
+import java.util.List;
 
+import com.Rianrocha.Transacoes.api.domain.Transacao;
 import com.Rianrocha.Transacoes.api.dto.TransacaoRequest;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.Rianrocha.Transacoes.api.service.TransacaoService;
+import org.springframework.web.bind.annotation.*;
 @RequestMapping("/transacoes")
 @RestController
 public class TransacaoController {
+
+    private final TransacaoService service;
+
+    public TransacaoController(TransacaoService service) {
+        this.service = service;
+    }
+
     @PostMapping
-    public void salvarTransacao(@RequestBody TransacaoRequest transacaoRequest) {
-    System.out.println(transacaoRequest);
+    public void salvar(@RequestBody TransacaoRequest request) {
+        service.salvar(request);
+    }
 
-
+    @GetMapping
+    public List<Transacao> listar() {
+        return service.listar();
     }
 }
