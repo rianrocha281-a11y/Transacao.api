@@ -5,6 +5,9 @@ import com.Rianrocha.Transacoes.api.domain.Transacao;
 import com.Rianrocha.Transacoes.api.dto.TransacaoRequest;
 import com.Rianrocha.Transacoes.api.service.TransacaoService;
 import org.springframework.web.bind.annotation.*;
+
+import static org.springframework.http.HttpStatus.CREATED;
+
 @RequestMapping("/transacoes")
 @RestController
 public class TransacaoController {
@@ -16,6 +19,7 @@ public class TransacaoController {
     }
 
     @PostMapping
+    @ResponseStatus(CREATED)
     public void salvar(@RequestBody TransacaoRequest request) {
         service.salvar(request);
     }

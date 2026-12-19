@@ -2,8 +2,12 @@ $kind: http-request
 name: localhost:8080/transacoes
 description: ""
 url: localhost:8080/transacoes
-method: GET
+method: POST
 body:
   type: json
-  content: ""
+  content: |
+    {
+      "valor": 150,
+      "datahora": "2026-12-17T20:30:00-03:00"
+    }
 order: 1000
